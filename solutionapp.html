@@ -25,7 +25,7 @@
       --warn-text: #92400e;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
@@ -359,7 +359,7 @@
     const UNITS = [
       { id: 'intro', short: 'Introduction', name: 'First Steps', grammar: 'be, possessive adjectives, pronouns', topics: 'Alphabet, classroom items, greetings, numbers', videoId: 'kR2A_N4mSBo' },
       { id: 'unit1', short: 'Unit 1', name: 'Family and Friends', grammar: "have got, possessive 's, present simple", topics: 'Family members, relationships, descriptions', videoId: '13y3j230KjU' },
-      { id: 'unit2', short: 'Unit 2', name: 'School Days', grammar: 'Present simple (affirmative & negative)', topics: 'School subjects, daily routines, timetables', videoId: 'L9AWrJfnsak' },
+      { id: 'unit2', short: 'Unit 2', name: 'School Days', grammar: 'have to, adverbs of frequency, question words, should, imperatives', topics: 'Daily routines, school subjects, time prepositions, school events, nature', videoId: 'L9AWrJfnsak' },
       { id: 'unit3', short: 'Unit 3', name: 'Style', grammar: 'Present continuous vs present simple', topics: 'Clothes, fashion, appearance', videoId: 'UdE_p2O0Eis' },
       { id: 'unit4', short: 'Unit 4', name: 'Food', grammar: 'Countable & uncountable nouns, some / any', topics: 'Food, drinks, meals, ordering at a café', videoId: '' },
       { id: 'unit5', short: 'Unit 5', name: 'In the City', grammar: "there is / there are, prepositions, can / can't", topics: 'City places, transport, directions', videoId: '' },
@@ -378,7 +378,6 @@
       { id: 'F', name: 'Writing (Viết)' }
     ];
 
-    // Dữ liệu chi tiết cho từng Unit (hiện đã hoàn thiện 100% Unit 1)
     const DATABASE = {
       unit1: {
         quiz: [
@@ -429,12 +428,63 @@
           guide: "1. Tên và tuổi của bạn. 2. Ngoại hình (tall, short, hair). 3. Tính cách (kind, friendly) và sở thích.",
           keywords: ["have got", "has got", "'s", "tall", "short", "hair", "kind", "friendly", "friend", "old"]
         }
+      },
+
+      unit2: {
+        quiz: [
+          { id: 1, question: "We study maps, countries, and rivers in ___.", options: ["geography", "chemistry", "physics", "music"], answer: "geography", explanation: "Geography là môn Địa lý (nghiên cứu bản đồ, quốc gia, địa hình)." },
+          { id: 2, question: "Students ___ wear a uniform at our school; casual clothes are fine.", options: ["don't have to", "has to", "mustn't", "have to"], answer: "don't have to", explanation: "don't have to diễn tả điều không bắt buộc/không cần thiết." },
+          { id: 3, question: "My school day starts ___ 7:30 a.m. on Mondays.", options: ["at", "in", "on", "until"], answer: "at", explanation: "Dùng giới từ 'at' trước giờ cụ thể (at 7:30 a.m.)." },
+          { id: 4, question: "Liam is ___ late for class. He arrives early every single morning.", options: ["never", "usually", "often", "always"], answer: "never", explanation: "Nếu sáng nào cũng đến sớm thì không bao giờ (never) đi học trễ." },
+          { id: 5, question: "___ do you have P.E.? — Twice a week, on Tuesdays and Thursdays.", options: ["How often", "How many", "Whose", "Where"], answer: "How often", explanation: "Hỏi tần suất ('Twice a week...') dùng 'How often'." },
+          { id: 6, question: "You look really ___. You ___ stay up so late before a test.", options: ["tired / shouldn't", "excited / should", "surprised / don't have to", "guilty / have to"], answer: "tired / shouldn't", explanation: "Mệt (tired) thì không nên (shouldn't) thức khuya trước ngày kiểm tra." },
+          { id: 7, question: "___ noisy in the school library! Other students are reading.", options: ["Don't be", "Not be", "Aren't", "Doesn't be"], answer: "Don't be", explanation: "Câu mệnh lệnh phủ định dùng 'Don't + động từ nguyên mẫu' (Don't be noisy)." },
+          { id: 8, question: "The summer holidays are ___ July and August.", options: ["in", "at", "on", "until"], answer: "in", explanation: "Dùng 'in' trước tháng, mùa hoặc năm (in July and August)." },
+          { id: 9, question: "Tom's brother ___ wake up at 6:00 a.m. to catch the school bus.", options: ["has to", "have to", "don't have to", "are"], answer: "has to", explanation: "Chủ ngữ số ít 'Tom's brother' đi với 'has to'." },
+          { id: 10, question: "We are practicing for the school ___ next month; I play the guitar.", options: ["concert", "bridge", "valley", "rope"], answer: "concert", explanation: "Concert là buổi hòa nhạc/biểu diễn âm nhạc ở trường." }
+        ],
+        videoChecks: [
+          { q: "1. Phân biệt 'don't have to' và 'shouldn't' trong bối cảnh trường học?", a: "'don't have to' nghĩa là không bắt buộc làm; 'shouldn't' là lời khuyên không nên làm vì có thể gây bất lợi." },
+          { q: "2. Vị trí của trạng từ tần suất (always, usually, sometimes, never) trong câu thế nào?", a: "Đứng SAU động từ 'to be' (am/is/are) và đứng TRƯỚC hầu hết động từ thường (go, study, arrive...)." },
+          { q: "3. Cấu trúc câu mệnh lệnh khẳng định và phủ định trong thông báo (2H) là gì?", a: "Khẳng định: Động từ nguyên mẫu không 'to' (Ví dụ: Join the club!). Phủ định: Don't + động từ nguyên mẫu (Ví dụ: Don't be late!)." }
+        ],
+        listening: {
+          title: "Unusual Schools: Brooklyn Free School",
+          transcript: "Host: Welcome back! Today we are talking about unusual schools. Tell us about Brooklyn Free School.\nSpeaker: Unlike traditional schools, students at Brooklyn Free School do not have to take tests or do homework. They can choose their own classes, from photography and music to cooking.\nHost: What time does the day start?\nSpeaker: The doors open at 8:45 a.m., and morning meetings begin at 9:00 a.m. Students usually stay until 3:00 p.m., though some stay later for clubs.",
+          questions: [
+            { id: 1, question: "Students at Brooklyn Free School have to take regular tests.", options: ["True (Đúng)", "False (Sai)"], answer: "False (Sai)" },
+            { id: 2, question: "Students can choose their own classes.", options: ["True (Đúng)", "False (Sai)"], answer: "True (Đúng)" },
+            { id: 3, question: "Morning meetings start at ___.", options: ["8:45 a.m.", "9:00 a.m.", "3:00 p.m."], answer: "9:00 a.m." },
+            { id: 4, question: "What time do students usually stay until?", options: ["2:00 p.m.", "3:00 p.m.", "5:00 p.m."], answer: "3:00 p.m." },
+            { id: 5, question: "Why might some students stay after 3:00 p.m.?", options: ["For clubs", "For extra exams", "To clean classrooms"], answer: "For clubs" }
+          ]
+        },
+        reading: {
+          passage: "In many remote parts of the world, getting to school is an adventure. In some mountain valleys, there are no wide roads or buses. Children walk along narrow paths beside deep rivers or cross a wooden bridge early in the morning. In a few places, students even use a rope or a small boat when heavy rain blocks the path. Even when the weather is cold or rainy, they rarely miss a lesson because education matters to their families.",
+          questions: [
+            { id: 1, question: "Where do these difficult journeys often happen?", options: ["In mountain valleys", "In big shopping malls", "On wide highways"], answer: "In mountain valleys" },
+            { id: 2, question: "What do children sometimes walk along?", options: ["Narrow paths", "Train tracks", "Sandy beaches"], answer: "Narrow paths" },
+            { id: 3, question: "What might children use when rain blocks the path?", options: ["A rope or a small boat", "A subway train", "A helicopter"], answer: "A rope or a small boat" },
+            { id: 4, question: "How often do they miss a lesson in bad weather?", options: ["Rarely", "Every day", "Always"], answer: "Rarely" },
+            { id: 5, question: "Why do they still try to go to school?", options: ["Education is important to their families", "School is very close to home", "They have no homework"], answer: "Education is important to their families" }
+          ]
+        },
+        speaking: {
+          scenario: "Đưa ra lời khuyên cho bạn học gặp khó khăn ở trường (Giving advice - 2G)",
+          phrases: ["You should", "You shouldn't", "I feel worried when", "Why don't you", "Don't forget to"],
+          prompt: "Hãy viết 3–4 câu tiếng Anh mô tả cảm xúc (tired, worried, nervous...) và đưa ra lời khuyên cho bạn học bằng should / shouldn't."
+        },
+        writing: {
+          prompt: "Viết một thông báo ngắn (30–40 từ) kêu gọi học sinh tham gia sự kiện hoặc câu lạc bộ ở trường (An announcement - 2H).",
+          guide: "Nêu tên sự kiện/CLB (school club, musical, sports day, concert...), thời gian/địa điểm và dùng câu mệnh lệnh kêu gọi tham gia.",
+          keywords: ["join", "club", "concert", "musical", "sports day", "come", "don't", "meet", "school", "time"]
+        }
       }
     };
 
     // Trạng thái ứng dụng
     const state = {
-      unitId: 'unit1',
+      unitId: 'unit2',
       branchId: 'A',
       quizAns: {}, quizSubmitted: false,
       listenAns: {}, listenSubmitted: false, showScript: true,
@@ -524,8 +574,8 @@
         ws.innerHTML = `
           <div class="empty-state">
             <h3>${unit.short}: ${unit.name} — Đang cập nhật bài tập</h3>
-            <p>Hiện tại bộ bài tập đầy đủ (Quiz, Video, Listening, Reading, Speaking, Writing) đã sẵn sàng cho <strong>Unit 1: Family and Friends</strong>. Bạn có thể quay lại Unit 1 để trải nghiệm đầy đủ.</p>
-            <button class="btn-primary" onclick="selectUnit('unit1')">Chuyển sang Unit 1</button>
+            <p>Hiện tại bộ bài tập đầy đủ (Quiz, Video, Listening, Reading, Speaking, Writing) đã sẵn sàng cho <strong>Unit 1: Family and Friends</strong> và <strong>Unit 2: School Days</strong>.</p>
+            <button class="btn-primary" onclick="selectUnit('unit2')">Chuyển sang Unit 2</button>
           </div>
         `;
         return;
@@ -648,7 +698,7 @@
             </ul>
           </div>
           <p class="q-text">${data.speaking.prompt}</p>
-          <textarea id="speaking-input" rows="4" placeholder="Ví dụ: I have got a small family. My father is a doctor..." oninput="updateSpeaking(this.value)">${state.speakingText}</textarea>
+          <textarea id="speaking-input" rows="4" placeholder="Ví dụ: My friend feels worried before exams. You should sleep early and shouldn't stay up late..." oninput="updateSpeaking(this.value)">${state.speakingText}</textarea>
           <div class="actions">
             <span id="speaking-wc" class="word-count">Số từ: ${countWords(state.speakingText)} từ</span>
             <button class="btn-primary" onclick="checkSpeaking()">Kiểm Tra Kịch Bản Nói</button>
@@ -715,7 +765,7 @@
         return;
       }
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(data.listening.transcript.replace(/Speaker [AB]:/g, ''));
+      const utter = new SpeechSynthesisUtterance(data.listening.transcript.replace(/Speaker [AB]:|Host:|Speaker:/g, ''));
       utter.lang = 'en-US';
       utter.rate = 0.85;
       window.speechSynthesis.speak(utter);
@@ -751,7 +801,7 @@
           msg: `<strong>Kịch bản tốt (${words} từ)!</strong> ${
             used.length > 0
               ? `Bạn đã áp dụng được cụm từ gợi ý: <em>${used.join(', ')}</em>.`
-              : `Gợi ý: Hãy thử thêm ít nhất một cụm từ như <em>"I have got..."</em> hoặc <em>"My mother/father is..."</em>.`
+              : `Gợi ý: Hãy thử thêm cấu trúc <em>"You should..."</em> hoặc <em>"You shouldn't..."</em>.`
           } Giờ bạn hãy đọc to kịch bản này 2–3 lần để luyện phát âm.`
         };
       }
@@ -774,7 +824,7 @@
       if (words === 0) {
         state.writingFeedback = { type: 'info-red', msg: '<strong>Bạn chưa viết nội dung nào.</strong> Hãy nhập đoạn văn 30–40 từ rồi bấm nộp lại nhé.' };
       } else if (words < 25) {
-        state.writingFeedback = { type: 'info-amber', msg: `<strong>Bài viết hơi ngắn (${words} từ):</strong> Đề bài yêu cầu khoảng 30–40 từ. Bạn hãy viết thêm về ngoại hình hoặc tính cách của bạn thân nhé.` };
+        state.writingFeedback = { type: 'info-amber', msg: `<strong>Bài viết hơi ngắn (${words} từ):</strong> Đề bài yêu cầu khoảng 30–40 từ. Bạn hãy bổ sung thêm thời gian, địa điểm hoặc lời kêu gọi tham gia nhé.` };
       } else if (words > 50) {
         state.writingFeedback = { type: 'info-amber', msg: `<strong>Bài viết hơi dài (${words} từ):</strong> Mức A1–A2 chỉ cần gọn gàng trong khoảng 30–40 từ (3–4 câu đơn giản).` };
       } else {
@@ -782,8 +832,8 @@
         state.writingFeedback = {
           type: 'info-green',
           msg: `<strong>Đạt chuẩn độ dài (${words} từ)!</strong> ` +
-            (matched.length > 0 ? `Bạn đã dùng từ vựng/ngữ pháp trọng tâm của Unit 1 (<em>${matched.slice(0, 4).join(', ')}</em>). ` : `Gợi ý: Hãy bổ sung thêm cấu trúc <em>have got / has got</em> hoặc tính từ miêu tả (<em>tall, friendly, kind</em>). `) +
-            (hasPunctuation ? '' : 'Lưu ý thêm dấu chấm câu ở cuối đoạn nhé.')
+            (matched.length > 0 ? `Bạn đã dùng từ vựng/từ khóa trọng tâm của Unit 2 (<em>${matched.slice(0, 4).join(', ')}</em>). ` : `Gợi ý: Hãy bổ sung thêm tên sự kiện/CLB hoặc câu mệnh lệnh như <em>"Join our club!"</em>. `) +
+            (hasPunctuation ? '' : 'Lưu ý thêm dấu chấm câu hoặc dấu chấm than ở cuối đoạn nhé.')
         };
       }
       renderWorkspace();
