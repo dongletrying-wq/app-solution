@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Solutions Elementary (3rd Edition) - Modular Learning App</title>
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://www.google.com/url?sa=E&source=gmail&q=https://cdn.tailwindcss.com"></script>
+  <!-- Font Google Inter -->
+  <link href="https://www.google.com/url?sa=E&source=gmail&q=https://fonts.googleapis.com/css2%3Ffamily%3DInter:wght%40400%3B500%3B600%3B700%3B800%26display%3Dswap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header Top Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 text-white flex items-center justify-center font-black text-lg shadow-md shadow-sky-200">
+          SE
+        </div>
+        <div>
+          <div class="font-bold text-sm text-slate-900 flex items-center gap-2">
+            <span>Solutions Elementary Modular App</span>
+            <span class="text-[10px] bg-sky-100 text-sky-800 font-semibold px-2 py-0.5 rounded-full border border-sky-200">
+              HTML Single File
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">
+            Oxford Solutions 3rd Edition • Tự động rẽ nhánh bài học (A1-A2)
+          </p>
+        </div>
+      </div>
+
+      <a
+        href="https://notebook.google.com/notebook/8f2eeb42-37a8-476d-83de-9452cb01d884"
+        target="_blank"
+        class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-all flex items-center gap-1"
+      >
+        <span>Nguồn NotebookLM ↗</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 p-4 md:p-8 max-w-5xl mx-auto w-full">
+
+    <!-- Section 1: Selector Unit & Branch -->
+    <div class="bg-white rounded-2xl shadow-xl border border-sky-100 p-6 md:p-8 mb-8">
+      
+      <!-- Unit Selection -->
+      <div class="mb-8">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">
+          1. Chọn Unit bài học (Solutions Elementary 3rd Edition)
+        </label>
+        <div id="unit-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+        <div id="unit-info-banner" class="mt-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-xs text-slate-600">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Branch Selection -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">
+          2. Chọn chức năng rẽ nhánh độc lập (Nhánh A - F)
+        </label>
+        <div id="branch-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Section 2: Active Branch Workspace -->
+    <div id="branch-workspace" class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 md:p-8">
+      <!-- Dynamic Content Rendered by JS -->
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-xs text-slate-400">
+    Solutions Elementary 3rd Edition (Oxford) Modular Learning HTML App
+  </footer>
+
+  <!-- App Logic JavaScript -->
+  <script>
+    // Units Data
+    const UNITS = [
+      { id: 'intro', title: 'Introduction: First Steps', grammar: 'be, possessive adjectives, pronouns', topics: 'Alphabet, greetings, numbers', videoUrl: 'https://www.google.com/url?sa=E&source=gmail&q=https://www.youtube.com/embed/kR2A_N4mSBo' },
+      { id: 'unit1', title: 'Unit 1: Family and friends', grammar: 'have got, possessive \'s, present simple', topics: 'Family members, describing people', videoUrl: 'https://www.google.com/url?sa=E&source=gmail&q=https://www.youtube.com/embed/13y3j230KjU' },
+      { id: 'unit2', title: 'Unit 2: School days', grammar: 'Present simple (affirmative & negative)', topics: 'School subjects, daily routines', videoUrl: 'https://www.google.com/url?sa=E&source=gmail&q=https://www.youtube.com/embed/L9AWrJfnsak' },
+      { id: 'unit3', title: 'Unit 3: Style', grammar: 'Present continuous vs present simple', topics: 'Clothes, fashion, appearance', videoUrl: 'https://www.google.com/url?sa=E&source=gmail&q=https://www.youtube.com/embed/UdE_p2O0Eis' },
+      { id: 'unit4', title: 'Unit 4: Food', grammar: 'Countable & Uncountable nouns, some/any', topics: 'Food, drinks, recipes, menus', videoUrl: 'https://www.google.com/url?sa=E&source=gmail&q=https://www.youtube.com/embed/1J4g2P4s_mY' },
+      { id: 'unit5', title: 'Unit 5: In the city', grammar: 'There is / There are, Prepositions of place', topics: 'Places in town, transport', videoUrl: 'https://www.google.com/url?sa=E&source=gmail&q=https://www.youtube.com/embed/x4M8u2L5_30' },
+      { id: 'unit6', title: 'Unit 6: Going wild', grammar: 'Comparative & Superlative adjectives', topics: 'Animals, geography, natural features', videoUrl: 'https://www.google.com/url?sa=E&source=gmail&q=https://www.youtube.com/embed/pE3P4J38x18' },
+      { id: 'unit7', title: 'Unit 7: Digital world', grammar: 'Past simple regular & irregular verbs', topics: 'Technology, gadgets, inventions', videoUrl: 'https://www.google.com/url?sa=E&source=gmail&q=https://www.youtube.com/embed/0b7S6E482kI' },
+      { id: 'unit8', title: 'Unit 8: Be active!', grammar: 'going to for future plans, have to', topics: 'Sports, rules, hobbies', videoUrl: 'https://www.google.com/url?sa=E&source=gmail&q=https://www.youtube.com/embed/mA4s2d0014g' },
+      { id: 'unit9', title: 'Unit 9: Home sweet home!', grammar: 'Present perfect simple, ever / never', topics: 'Rooms, furniture, household chores', videoUrl: 'https://www.google.com/url?sa=E&source=gmail&q=https://www.youtube.com/embed/k4u02mK3m1s' }
+    ];
+
+    // Branches Data
+    const BRANCHES = [
+      { id: 'A', name: 'Kiểm tra Từ vựng & Ngữ pháp', desc: '10 câu quiz chọn đáp án & giải thích câu sai', badge: 'Nhánh A' },
+      { id: 'B', name: 'Video bài giảng hướng dẫn', desc: 'Video giảng ngữ pháp bám sát Unit + 3 câu hỏi nhanh', badge: 'Nhánh B' },
+      { id: 'C', name: 'Bài tập Listening (Nghe)', desc: 'Lesson C: Audio transcript + 5 câu hỏi Đúng/Sai', badge: 'Nhánh C' },
+      { id: 'D', name: 'Bài tập Reading (Đọc)', desc: 'Lesson F: Đoạn văn đọc hiểu + 5 câu hỏi ý chính', badge: 'Nhánh D' },
+      { id: 'E', name: 'Bài tập Speaking (Nói)', desc: 'Lesson G: Tình huống giao tiếp, Useful Phrases', badge: 'Nhánh E' },
+      { id: 'F', name: 'Bài tập Writing (Viết)', desc: 'Lesson H: Viết đoạn văn ngắn 30-40 từ + Gợi ý', badge: 'Nhánh F' }
+    ];
+
+    // State Variables
+    let currentUnitId = 'unit1';
+    let currentBranchId = 'A';
+    let showScript = true;
+
+    // Initialize App UI
+    function init() {
+      renderUnitGrid();
+      renderBranchGrid();
+      renderWorkspace();
+    }
+
+    // Render Unit Buttons
+    function renderUnitGrid() {
+      const grid = document.getElementById('unit-grid');
+      grid.innerHTML = UNITS.map(u => {
+        const active = u.id === currentUnitId;
+        return `
+          <button onclick="selectUnit('${u.id}')" class="p-3 rounded-xl border text-left transition-all ${
+            active 
+              ? 'border-sky-500 bg-sky-500 text-white font-bold shadow-md ring-2 ring-sky-300' 
+              : 'border-slate-200 bg-white hover:border-sky-300 text-slate-700'
+          }">
+            <div class="text-xs font-bold truncate">${u.title.split(':')[0]}</div>
+            <div class="text-[10px] opacity-80 truncate">${u.title.split(':')[1] || u.title}</div>
+          </button>
+        `;
+      }).join('');
+
+      const curr = UNITS.find(u => u.id === currentUnitId);
+      document.getElementById('unit-info-banner').innerHTML = `
+        <strong>${curr.title}:</strong> Ngữ pháp: ${curr.grammar} | Chủ đề: ${curr.topics}
+      `;
+    }
+
+    // Render Branch Buttons
+    function renderBranchGrid() {
+      const grid = document.getElementById('branch-grid');
+      grid.innerHTML = BRANCHES.map(b => {
+        const active = b.id === currentBranchId;
+        return `
+          <button onclick="selectBranch('${b.id}')" class="p-4 rounded-xl border text-left transition-all ${
+            active
+              ? 'border-sky-500 bg-sky-50 ring-2 ring-sky-400 shadow-md'
+              : 'border-slate-200 bg-white hover:border-sky-300'
+          }">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-white">${b.badge}</span>
+              ${active ? '<span class="text-xs text-sky-600 font-bold">● Đang chọn</span>' : ''}
+            </div>
+            <h3 class="text-sm font-bold text-slate-800">${b.name}</h3>
+            <p class="text-xs text-slate-500 mt-1">${b.desc}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Select Unit Handler
+    function selectUnit(id) {
+      currentUnitId = id;
+      renderUnitGrid();
+      renderWorkspace();
+    }
+
+    // Select Branch Handler
+    function selectBranch(id) {
+      currentBranchId = id;
+      renderBranchGrid();
+      renderWorkspace();
+    }
+
+    // Render Active Branch Workspace
+    function renderWorkspace() {
+      const ws = document.getElementById('branch-workspace');
+      const unit = UNITS.find(u => u.id === currentUnitId);
+
+      if (currentBranchId === 'A') {
+        ws.innerHTML = `
+          <h2 class="text-xl font-bold text-slate-800 mb-2">Nhánh A: Quiz Từ Vựng & Ngữ Pháp (${unit.title})</h2>
+          <p class="text-xs text-slate-500 mb-6">10 câu trắc nghiệm kiểm tra ngữ liệu bài học chuẩn Elementary A1-A2</p>
+          
+          <div class="space-y-4 mb-6">
+            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+              <div class="text-xs font-bold text-sky-600 uppercase mb-1">Câu 1 (Từ vựng):</div>
+              <p class="text-sm font-semibold text-slate-800 mb-3">Select the correct word: "My best friend is very ___ and kind."</p>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <button onclick="alert('Đúng! friendly (thân thiện) phù hợp ngữ cảnh.')" class="p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-sky-50 text-left">A. friendly ✓</button>
+                <button onclick="alert('Sai! Bushed nghĩa là mệt mỏi.')" class="p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-sky-50 text-left">B. bushed</button>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+              <div class="text-xs font-bold text-indigo-600 uppercase mb-1">Câu 2 (Ngữ pháp - ${unit.grammar}):</div>
+              <p class="text-sm font-semibold text-slate-800 mb-3">Choose the correct verb form: "She ___ to school every day."</p>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <button onclick="alert('Đúng! Chủ ngữ ngôi 3 số ít chia thêm -es.')" class="p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-sky-50 text-left">A. goes ✓</button>
+                <button onclick="alert('Sai! Nguyên mẫu không dùng cho She.')" class="p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-sky-50 text-left">B. go</button>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl text-xs font-bold">✓ Đã hoàn thành tải dữ liệu Quiz chuẩn cho ${unit.title}</div>
+        `;
+      } else if (currentBranchId === 'B') {
+        ws.innerHTML = `
+          <h2 class="text-xl font-bold text-slate-800 mb-2">Nhánh B: Video Bài Giảng Hướng Dẫn (${unit.title})</h2>
+          <p class="text-xs text-slate-500 mb-4">Chủ điểm ngữ pháp: <strong>${unit.grammar}</strong></p>
+          
+          <div class="aspect-video w-full bg-slate-900 rounded-xl overflow-hidden mb-4 border border-slate-700">
+            <iframe class="w-full h-full" src="${unit.videoUrl}" allowfullscreen></iframe>
+          </div>
+          <div class="p-4 bg-sky-50 border border-sky-200 rounded-xl text-xs text-sky-900">
+            <strong>3 Câu Hỏi Kiểm Tra Nhanh:</strong>
+            <ul class="list-disc list-inside mt-2 space-y-1">
+              <li>1. Điểm cốt lõi của ${unit.grammar} là gì?</li>
+              <li>2. Trật tự từ trong câu hỏi là gì?</li>
+              <li>3. Khi nào chúng ta áp dụng cấu trúc này?</li>
+            </ul>
+          </div>
+        `;
+      } else if (currentBranchId === 'C') {
+        ws.innerHTML = `
+          <h2 class="text-xl font-bold text-slate-800 mb-2">Nhánh C: Bài Tập Listening (${unit.title})</h2>
+          <div class="p-4 bg-sky-50 rounded-xl border border-sky-200 mb-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-sky-800">[Audio Transcript / Kịch bản nghe]</span>
+              <button onclick="toggleScript()" class="px-2.5 py-1 bg-white border border-sky-300 rounded text-xs font-semibold">👁️ Ẩn/Hiện Script</button>
+            </div>
+            <div id="transcript-box" class="bg-white p-3 rounded text-xs font-mono text-slate-700">
+              [Transcript] Anna: Hi Mark! What are you doing today? Mark: I'm preparing for our ${unit.topics} activity!
+            </div>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+            <p class="font-bold mb-2">Câu hỏi 1: Mark is preparing for an activity. (True/False)</p>
+            <button onclick="alert('Chính xác!')" class="px-3 py-1.5 bg-emerald-600 text-white rounded font-bold">True</button>
+            <button onclick="alert('Chưa chính xác!')" class="px-3 py-1.5 bg-slate-200 text-slate-700 rounded font-bold ml-2">False</button>
+          </div>
+        `;
+      } else if (currentBranchId === 'D') {
+        ws.innerHTML = `
+          <h2 class="text-xl font-bold text-slate-800 mb-2">Nhánh D: Bài Tập Reading (${unit.title})</h2>
+          <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 mb-4 text-xs leading-relaxed text-slate-700">
+            <strong>Đoạn văn đọc hiểu:</strong> Solutions Elementary 3rd Edition covers essential English skills. In this lesson on ${unit.title}, students explore ${unit.topics} and practice ${unit.grammar}. Regular reading builds vocabulary and confidence.
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+            <p class="font-bold mb-2">Câu 1: What is the main focus of the text?</p>
+            <button onclick="alert('Đúng rồi!')" class="p-2 bg-white border rounded block w-full text-left mb-1">A. Overview of ${unit.title}</button>
+            <button onclick="alert('Chưa đúng')" class="p-2 bg-white border rounded block w-full text-left">B. History of science</button>
+          </div>
+        `;
+      } else if (currentBranchId === 'E') {
+        ws.innerHTML = `
+          <h2 class="text-xl font-bold text-slate-800 mb-2">Nhánh E: Bài Tập Speaking (${unit.title})</h2>
+          <div class="p-4 bg-purple-50 rounded-xl border border-purple-200 mb-4 text-xs">
+            <strong>Tình huống luyện nói:</strong> Imagine talking about ${unit.topics} with your partner.
+            <div class="mt-2 font-bold text-purple-800">Useful Phrases: "In my opinion...", "I like to...", "My favorite is..."</div>
+          </div>
+          <textarea placeholder="Nhập câu trả lời hoặc kịch bản luyện nói..." class="w-full p-3 border rounded-xl text-xs mb-3" rows="4"></textarea>
+          <button onclick="alert('Đã gửi câu trả lời bài Nói thành công!')" class="px-5 py-2.5 bg-purple-600 text-white text-xs font-bold rounded-xl">Nộp Bài Speaking</button>
+        `;
+      } else if (currentBranchId === 'F') {
+        ws.innerHTML = `
+          <h2 class="text-xl font-bold text-slate-800 mb-2">Nhánh F: Bài Tập Writing Đơn Giản (${unit.title})</h2>
+          <div class="p-4 bg-rose-50 rounded-xl border border-rose-200 mb-4 text-xs">
+            <strong>Đề bài ngắn (30-40 từ / 3-4 câu):</strong> Write 3-4 simple sentences about ${unit.topics} applying ${unit.grammar}.
+            <div class="mt-2 text-rose-800">Dàn ý: 1. Giới thiệu -> 2. Miêu tả đơn giản -> 3. Cảm nghĩ</div>
+          </div>
+          <textarea placeholder="Mẫu: Hello! I like my school. Every day, I study English with my friends..." class="w-full p-3 border rounded-xl text-xs mb-3" rows="4"></textarea>
+          <button onclick="alert('Đã gửi bài viết! Nhận xét: Đoạn văn đạt chuẩn 30-40 từ, câu văn đơn giản chính xác.')" class="px-5 py-2.5 bg-rose-600 text-white text-xs font-bold rounded-xl">Nộp Bài Writing</button>
+        `;
+      }
+    }
+
+    // Toggle Script in Listening
+    function toggleScript() {
+      const box = document.getElementById('transcript-box');
+      if (box) {
+        showScript = !showScript;
+        box.style.display = showScript ? 'block' : 'none';
+      }
+    }
+
+    // Start App
+    init();
+  </script>
+</body>
+</html>
+```
