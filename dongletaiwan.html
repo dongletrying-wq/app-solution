@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study & Taiwan Master's Application Tracker | IELTS + Tiếng Trung + Học Bổng Đài Loan</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --speaking-color: #0284c7;
+      --speaking-bg: #e0f2fe;
+      --writing-color: #7c3aed;
+      --writing-bg: #f5f3ff;
+      --chinese-color: #d97706;
+      --chinese-bg: #fef3c7;
+      --taiwan-color: #059669;
+      --taiwan-bg: #d1fae5;
+      --success: #16a34a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      border-left: 6px solid var(--primary);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      color: var(--text);
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .badge-spk { background: var(--speaking-bg); color: var(--speaking-color); }
+    .badge-wrt { background: var(--writing-bg); color: var(--writing-color); }
+    .badge-chn { background: var(--chinese-bg); color: var(--chinese-color); }
+    .badge-twn { background: var(--taiwan-bg); color: var(--taiwan-color); }
+
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .progress-box {
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .fill-all { background: linear-gradient(90deg, var(--primary), var(--success)); }
+    .fill-speaking { background: var(--speaking-color); }
+    .fill-writing { background: var(--writing-color); }
+    .fill-chinese { background: var(--chinese-color); }
+    .fill-taiwan { background: var(--taiwan-color); }
+
+    /* Tabs Navigation */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .tab-btn.active-ielts {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .tab-btn.active-chinese {
+      background: var(--chinese-color);
+      color: white;
+      border-color: var(--chinese-color);
+    }
+
+    .tab-btn.active-taiwan {
+      background: var(--taiwan-color);
+      color: white;
+      border-color: var(--taiwan-color);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .rule-card {
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+    }
+
+    .rule-speaking {
+      background: var(--speaking-bg);
+      border: 1px solid #bae6fd;
+    }
+    .rule-speaking strong { color: var(--speaking-color); }
+
+    .rule-writing {
+      background: var(--writing-bg);
+      border: 1px solid #ddd6fe;
+    }
+    .rule-writing strong { color: var(--writing-color); }
+
+    .rule-chinese {
+      background: var(--chinese-bg);
+      border: 1px solid #fde68a;
+      margin-bottom: 20px;
+    }
+    .rule-chinese strong { color: var(--chinese-color); }
+
+    .rule-taiwan {
+      background: var(--taiwan-bg);
+      border: 1px solid #a7f3d0;
+      margin-bottom: 20px;
+    }
+    .rule-taiwan strong { color: var(--taiwan-color); }
+
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-heading:first-of-type {
+      margin-top: 4px;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .tier-1 { background: #fee2e2; color: #b91c1c; }
+    .tier-2 { background: #fef3c7; color: #b45309; }
+    .tier-3 { background: #e0f2fe; color: #0369a1; }
+    .tier-4 { background: #dcfce7; color: #15803d; }
+    .tier-ext { background: #f1f5f9; color: #475569; }
+
+    .uni-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .uni-program {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--taiwan-color);
+      margin-bottom: 6px;
+    }
+
+    .uni-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .link-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      background: var(--accent-bg);
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #bfdbfe;
+      transition: all 0.15s;
+      width: fit-content;
+    }
+
+    .ext-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .priority-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 5px solid #f59e0b;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .priority-banner h3 {
+      font-size: 1rem;
+      color: #92400e;
+      margin-bottom: 10px;
+    }
+
+    .table-container {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+
+    th {
+      background: #f8fafc;
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr.completed-row {
+      background-color: #f0fdf4;
+    }
+
+    .day-col {
+      width: 110px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .lesson-col {
+      width: 270px;
+    }
+
+    .lesson-num {
+      font-weight: 700;
+      color: var(--chinese-color);
+      font-size: 0.95rem;
+    }
+
+    .lesson-zh {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 4px 0 2px;
+      color: #0f172a;
+    }
+
+    .lesson-vi {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .skill-col {
+      width: 340px;
+    }
+
+    .note-col {
+      width: 280px;
+    }
+
+    .skill-header {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .tag-speaking { background: var(--speaking-bg); color: var(--speaking-color); }
+    .tag-writing { background: var(--writing-bg); color: var(--writing-color); }
+
+    .focus-title {
+      font-weight: 600;
+      font-size: 0.93rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 9px;
+      cursor: pointer;
+    }
+
+    .task-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .task-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-item span {
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .task-item input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .deliverable-box {
+      margin-top: 10px;
+      padding: 6px 10px;
+      background: #f8fafc;
+      border-left: 3px solid var(--writing-color);
+      font-size: 0.84rem;
+      color: #475569;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 135px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      resize: vertical;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: #fafafa;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    textarea.chinese-note {
+      min-height: 110px;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .save-status {
+      font-size: 0.85rem;
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button.action-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-export { background: var(--primary); color: white; }
+    .btn-export:hover { background: var(--primary-hover); }
+
+    .btn-save-now { background: var(--success); color: white; }
+    .btn-save-now:hover { background: #15803d; }
+
+    .btn-reset { background: #fee2e2; color: #dc2626; }
+    .btn-reset:hover { background: #fecaca; }
+
+    .top-action-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Custom Modal Confirmation (thay thế confirm() để tránh lỗi sandbox) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .modal-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-cancel {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-cancel:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-confirm-danger {
+      background: #dc2626;
+      color: white;
+    }
+    .btn-confirm-danger:hover {
+      background: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <h1>Study & Taiwan Master's Application Tracker (All-in-One)</h1>
+        <div class="badges">
+          <span class="badge badge-spk">Speaking: 6.5–7.0</span>
+          <span class="badge badge-wrt">Writing: 6.5</span>
+          <span class="badge badge-chn">Tiếng Trung: 15 Bài</span>
+          <span class="badge badge-twn">Thạc sĩ Đài Loan: Thu 2027</span>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-box">
+          <div class="progress-info">
+            <span>Tổng tiến độ tất cả</span>
+            <span id="progAllText">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill fill-all" id="progAllFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-info">
+            <span style="color: var(--speaking-color);">IELTS Speaking (11 ngày)</span>
+            <span id="progSpkText">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill fill-speaking" id="progSpkFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-info">
+            <span style="color: var(--writing-color);">IELTS Writing (11 ngày)</span>
+            <span id="progWrtText">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill fill-writing" id="progWrtFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-info">
+            <span style="color: var(--chinese-color);">Đương Đại Trung Văn 1</span>
+            <span id="progChnText">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill fill-chinese" id="progChnFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-info">
+            <span style="color: var(--taiwan-color);">Hồ sơ Thạc sĩ Đài Loan</span>
+            <span id="progTwnText">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill fill-taiwan" id="progTwnFill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Save Toolbar -->
+    <div class="top-action-bar">
+      <span class="save-status" id="topSaveStatus">✓ Dữ liệu tự động lưu trên trình duyệt</span>
+      <button class="action-btn btn-save-now" onclick="manualSave()">💾 Lưu ngay (Save Now)</button>
+      <button class="action-btn btn-export" onclick="exportNotes()">📥 Xuất Ghi chú (.txt)</button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active-ielts" id="btnTabIelts" onclick="switchTab('ielts')">
+        1. Lộ trình IELTS 11 Ngày (Speaking & Writing)
+      </button>
+      <button class="tab-btn" id="btnTabChinese" onclick="switchTab('chinese')">
+        2. Đương Đại Trung Văn 1 (15 Bài học)
+      </button>
+      <button class="tab-btn" id="btnTabTaiwan" onclick="switchTab('taiwan')">
+        3. Hồ sơ Thạc sĩ & Học bổng Đài Loan (Thu 2027)
+      </button>
+    </div>
+
+    <!-- TAB 1: IELTS -->
+    <div id="tab-ielts" class="tab-content active">
+      <div class="rules-grid">
+        <div class="rule-card rule-speaking">
+          <strong>Nguyên tắc vàng Speaking:</strong> Thay <em>uh/um</em> bằng từ đệm (<em>Well, to be honest...</em>) → Mỗi câu trả lời có ít nhất 1 câu phức → Nghe lại ghi âm, bắt tối đa 3 lỗi và <strong>Re-Take (nói lại lần 2)</strong> ngay lập tức.
+        </div>
+        <div class="rule-card rule-writing">
+          <strong>Nguyên tắc vàng Writing:</strong> Chất lượng hơn số lượng (<strong>Viết → Tìm lỗi → Viết lại đoạn yếu nhất</strong>) → Ưu tiên Task 2 (40p, gấp đôi trọng số) trước Task 1 (20p) → Rõ ràng, mạch lạc, không dịch word-by-word.
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Ngày</th>
+              <th>Luyện Speaking (45–60 phút)</th>
+              <th>Luyện Writing (60–90 phút)</th>
+              <th>Note sau khi làm xong (Lỗi sai, từ vựng, Re-take / Rewrite)</th>
+            </tr>
+          </thead>
+          <tbody id="ieltsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: CHINESE -->
+    <div id="tab-chinese" class="tab-content">
+      <div class="rule-card rule-chinese">
+        <strong>Gợi ý quy trình học mỗi bài Đương Đại Trung Văn 1:</strong>
+        1. Nghe audio & đọc to bài khóa (luyện thanh điệu) →
+        2. Ghi nhớ từ vựng (chữ Phồn thể + Pinyin) →
+        3. Đặt câu với các điểm ngữ pháp trọng tâm →
+        4. Làm bài tập trong sách bài tập (Workbook) & ghi chú lại các từ dễ nhầm.
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Bài học</th>
+              <th>Checklist từng phần (Tích để theo dõi)</th>
+              <th>Note ghi chú (Từ vựng khó, cấu trúc ngữ pháp, mẫu câu)</th>
+            </tr>
+          </thead>
+          <tbody id="chineseBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: TAIWAN MASTER'S & SCHOLARSHIP -->
+    <div id="tab-taiwan" class="tab-content">
+      <div class="rule-card rule-taiwan">
+        <strong>Chiến lược Hồ sơ Cốt lõi (Kỳ Thu 2027):</strong>
+        Cử nhân Tâm lý học Giáo dục (GPA 3.74/4.0) • IELTS 6.5 • Đề tài giao thoa <strong>Học tập tự điều chỉnh (SRL) & Generative AI</strong>.
+        Ưu tiên chương trình 100% English-taught (EMI) để không vướng rào cản TOCFL Level 4–5, chọn giáo sư mảng Tâm lý nhận thức / EdTech / Đo lường tâm lý và môi trường sống yên bình, chi phí tối ưu.
+      </div>
+
+      <!-- Thứ tự ưu tiên tuần này -->
+      <div class="priority-banner">
+        <h3>⚡ Thứ Tự Ưu Tiên Làm Ngay Trong Tuần Này</h3>
+        <div id="taiwanPriorityTasks"></div>
+      </div>
+
+      <!-- Bảng 1: Checklist 3 nhóm hồ sơ -->
+      <div class="section-heading">📁 Phần A: Checklist Bộ Hồ Sơ Dùng Chung (3 Nhóm Tài Liệu)</div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 240px;">Nhóm Hồ Sơ</th>
+              <th style="width: 440px;">Danh mục giấy tờ & Lưu ý thực hiện</th>
+              <th style="width: 300px;">Note ghi chú tiến độ, link file Drive, trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="taiwanDocsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Bảng 2: Danh sách 7 trường đại học & Link học bổng -->
+      <div class="section-heading">🎓 Phần B: Danh Sách 7 Trường & Link Kiểm Tra Học Bổng / Tuyển Sinh</div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 310px;">Trường, Chương trình & Phân khúc</th>
+              <th style="width: 360px;">Lý do chọn, Yêu cầu & Link Học bổng chính thức</th>
+              <th style="width: 310px;">Note nghiên cứu (Tên Giáo sư, Hạn nộp, Ghi chú riêng)</th>
+            </tr>
+          </thead>
+          <tbody id="taiwanUnisBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <span class="save-status" id="saveStatus">✓ Dữ liệu tự động lưu trên trình duyệt</span>
+      <div class="btn-group">
+        <button class="action-btn btn-save-now" onclick="manualSave()">💾 Lưu ngay (Save Now)</button>
+        <button class="action-btn btn-export" onclick="exportNotes()">📥 Xuất toàn bộ Ghi chú (.txt)</button>
+        <button class="action-btn btn-reset" onclick="openResetModal()">🗑️ Đặt lại từ đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại xác nhận đặt lại -->
+  <div class="modal-overlay" id="resetModal">
+    <div class="modal-box">
+      <div class="modal-title">Xác nhận đặt lại dữ liệu</div>
+      <div class="modal-desc">Bạn có chắc muốn xóa toàn bộ dấu tích và ghi chú của cả IELTS & Tiếng Trung để làm lại từ đầu không?</div>
+      <div class="modal-actions">
+        <button class="action-btn btn-cancel" onclick="closeResetModal()">Hủy</button>
+        <button class="action-btn btn-confirm-danger" onclick="confirmResetTracker()">Xóa toàn bộ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ieltsPlan = [
+      {
+        day: "Ngày 1",
+        speaking: {
+          focus: "Part 1: Thói quen & Sở thích (Cơ bản)",
+          tasks: [
+            "Ôn công thức: What do you usually do? & What do you like most about X?",
+            "Luyện 5 câu chủ đề Work/Study & Hobbies (không lặp từ của câu hỏi).",
+            "Ghi âm & Re-Take: Sửa lỗi dạng động từ (go + V-ing) và giảm uh/um."
+          ]
+        },
+        writing: {
+          focus: "Chẩn đoán điểm xuất phát (Task 2)",
+          tasks: [
+            "Viết 1 đoạn thân bài Task 2 (150–170 từ), không tra từ điển.",
+            "Đối chiếu bài viết để gọi tên 3 lỗi ưu tiên lớn nhất (lặp từ, thiếu giải thích, sai thì/cấu trúc)."
+          ],
+          deliverable: "1 đoạn văn gốc + Danh sách 3 lỗi ưu tiên cần sửa."
+        }
+      },
+      {
+        day: "Ngày 2",
+        speaking: {
+          focus: "Part 1: Câu hỏi Yes/No & Cuối tuần",
+          tasks: [
+            "Ôn công thức Yes/No questions (trả lời kiểu Yes and No / tùy mức độ).",
+            "Luyện 5 câu chủ đề Weekend & Daily Routine dùng từ đệm tự nhiên.",
+            "Ghi âm & Re-Take: Nhặt 3 lỗi ngữ pháp/từ nối và nói lại lần 2."
+          ]
+        },
+        writing: {
+          focus: "Tư duy Thesis & Lập trường (Task 2)",
+          tasks: [
+            "Nắm cấu trúc 4 đoạn chuẩn (Mở bài 2 câu: Paraphrase đề + Nêu rõ quan điểm).",
+            "Luyện viết câu Thesis cho 5 dạng đề (Opinion, Discussion, Problem-Solution, Two-part).",
+            "Viết 1 đoạn thân bài và tự viết lại (rewrite) để sửa 1 lỗi logic."
+          ],
+          deliverable: "5 câu Thesis chuẩn xác + 1 đoạn thân bài đã viết lại."
+        }
+      },
+      {
+        day: "Ngày 3",
+        speaking: {
+          focus: "Part 1 nâng cao: Độ phổ biến & Giả định",
+          tasks: [
+            "Ôn công thức: Is X popular? & How would you improve X? (would + V).",
+            "Luyện 5 câu áp dụng cấu trúc giả định và tránh lặp từ love/stuff.",
+            "Ghi âm & Re-Take: Kiểm tra sự nhất quán thì quá khứ – hiện tại."
+          ]
+        },
+        writing: {
+          focus: "Phát triển ý theo chuỗi (Task 2)",
+          tasks: [
+            "Luyện mở rộng ý: Luận điểm (Claim) → Cơ chế How/Why (Mechanism) → Hệ quả/Ví dụ (Example).",
+            "Viết 1 đoạn thân bài 170–190 từ, tránh nhảy cóc từ luận điểm sang ví dụ."
+          ],
+          deliverable: "2 chuỗi dàn ý chi tiết + 1 đoạn thân bài (170–190 từ)."
+        }
+      },
+      {
+        day: "Ngày 4",
+        speaking: {
+          focus: "Part 1 nâng cao: Tầm quan trọng & Paraphrase",
+          tasks: [
+            "Ôn công thức: How important is X? & Is it difficult to do X?",
+            "Thực hành kỹ thuật Paraphrasing ('quên – giải thích – nhớ ra') khi bí từ.",
+            "Ghi âm & Re-Take: Hoàn thiện 5 câu trả lời có ít nhất 1 câu phức."
+          ]
+        },
+        writing: {
+          focus: "Khử lỗi dịch & Học Collocation",
+          tasks: [
+            "Rà soát và sửa các câu viết còn mang văn phong dịch sát tiếng Việt (Translation Detox).",
+            "Học 10–12 collocations theo chủ đề (Giáo dục, Công nghệ, Môi trường, Việc làm) kèm ngữ cảnh."
+          ],
+          deliverable: "Bảng sửa câu 'Trước – Sau' + 10 thẻ cụm từ cá nhân."
+        }
+      },
+      {
+        day: "Ngày 5",
+        speaking: {
+          focus: "Part 2: Nhóm đề Người (Person) & Nơi chốn (Place)",
+          tasks: [
+            "Take-note 1 phút cho 1 đề Person: ghi từ khóa + nhắc nhở thì ngữ pháp.",
+            "Take-note 1 phút cho 1 đề Place: chuẩn bị 4 cụm Linking phrases chuyển ý.",
+            "Nói bấm giờ đủ 2 phút/đề, nghe lại và Re-Take đoạn bị vấp."
+          ]
+        },
+        writing: {
+          focus: "Nắm vững Overview & Phân nhóm (Task 1)",
+          tasks: [
+            "Luyện bước quan sát tìm 2–3 đặc điểm bao quát nhất để viết Overview (không đưa số liệu).",
+            "Tập chia dữ liệu thành 2 nhóm logic cho Body 1 & Body 2, viết 1 bài Task 1 hoàn chỉnh."
+          ],
+          deliverable: "4 đoạn Overview cho 4 dạng biểu đồ + 1 bài Task 1 hoàn chỉnh."
+        }
+      },
+      {
+        day: "Ngày 6",
+        speaking: {
+          focus: "Part 2: Nhóm đề Đồ vật (Object) & Sự kiện (Past Event)",
+          tasks: [
+            "Luyện 1 đề Object (miêu tả công dụng & cảm xúc cá nhân).",
+            "Luyện 1 đề Past Event (kiểm soát chặt thì Quá khứ đơn / Quá khứ tiếp diễn).",
+            "Ghi âm đủ 2 phút/đề, soát lỗi chia động từ quá khứ và Re-Take."
+          ]
+        },
+        writing: {
+          focus: "Độ chính xác & Ngôn ngữ so sánh (Task 1)",
+          tasks: [
+            "Luyện ngôn ngữ miêu tả xu hướng, đối chiếu số liệu và dùng từ nối tương phản.",
+            "Làm 1 bài Task 1 bấm giờ 20 phút, tự rà soát đơn vị/thì và viết lại Overview mượt hơn."
+          ],
+          deliverable: "1 bài Task 1 bấm giờ + Bảng rà soát lỗi số liệu/thì."
+        }
+      },
+      {
+        day: "Ngày 7",
+        speaking: {
+          focus: "Part 2: Tổng hợp & Ghép đề (Fluency-based)",
+          tasks: [
+            "Chọn 2 đề lạ bất kỳ, ép thời gian chuẩn bị đúng 60 giây.",
+            "Áp dụng bộ khung 4 cụm từ nối qua 4 gợi ý trên cue card.",
+            "Nghe lại bản ghi âm kiểm tra tốc độ nói đều nhịp, không ngắt quãng quá 2 giây."
+          ]
+        },
+        writing: {
+          focus: "Kiểm soát ngữ pháp & Ranh giới câu",
+          tasks: [
+            "Luyện sửa lỗi dấu câu (tránh dùng dấu phẩy nối hai mệnh đề độc lập).",
+            "Luyện nâng cấp câu đơn thành câu phức dùng mệnh đề quan hệ, câu điều kiện, từ nối nguyên nhân – hệ quả."
+          ],
+          deliverable: "Bài tập nâng cấp câu đơn thành câu phức + 1 đoạn văn ngắn."
+        }
+      },
+      {
+        day: "Ngày 8",
+        speaking: {
+          focus: "Part 3: Công thức 4 bước Simon & So sánh",
+          tasks: [
+            "Áp dụng 4 bước: Trả lời trực tiếp → Giải thích → Ví dụ → Mặt đối lập (Without X...).",
+            "Luyện 4 câu dạng So sánh Quá khứ – Hiện tại (used to, In contrast) + Re-Take."
+          ]
+        },
+        writing: {
+          focus: "Áp dụng nguyên tắc '5-1' (Task 2)",
+          tasks: [
+            "Lập dàn ý chi tiết cho 5 đề Task 2 khác nhau (Thesis + Ý chính + Giải thích + Ví dụ) trong 8 phút/đề.",
+            "Chọn 1 đề trong số đó để viết thành bài hoàn chỉnh."
+          ],
+          deliverable: "5 dàn ý chi tiết + 1 bài Task 2 trọn vẹn."
+        }
+      },
+      {
+        day: "Ngày 9",
+        speaking: {
+          focus: "Part 3: Nguyên nhân (Why) & Ưu – Nhược điểm",
+          tasks: [
+            "Luyện 3 câu dạng Nguyên nhân (Why do people...?) theo cấu trúc 4 bước.",
+            "Luyện 3 câu dạng Ưu – Nhược điểm + Re-Take mở rộng ý bằng ví dụ thực tế."
+          ]
+        },
+        writing: {
+          focus: "Luyện Task 2 dưới áp lực thời gian",
+          tasks: [
+            "Lập dàn ý trong 8 phút và viết trọn vẹn 1 bài Task 2 (tối thiểu 250 từ) trong 40 phút.",
+            "Tự chấm bài dựa trên 4 tiêu chí, sau đó viết lại toàn bộ đoạn thân bài yếu nhất."
+          ],
+          deliverable: "1 bài Task 2 bấm giờ + 1 đoạn thân bài viết lại."
+        }
+      },
+      {
+        day: "Ngày 10",
+        speaking: {
+          focus: "Thi thử Full Test Speaking (2 đề bấm giờ thật)",
+          tasks: [
+            "Thi thử Full Test Đề 1 (11–14 phút liên tục, không dừng sửa sai giữa chừng).",
+            "Thi thử Full Test Đề 2 (11–14 phút) & nghe lại tự chấm theo 4 tiêu chí."
+          ]
+        },
+        writing: {
+          focus: "Thi thử tổ hợp (Full Writing Mock 60 phút)",
+          tasks: [
+            "Bấm giờ liên tục 60 phút cho cả 2 phần (20 phút Task 1 + 40 phút Task 2), không tra từ điển.",
+            "Dành 5 phút cuối mỗi phần rà soát chính tả, chia động từ, số ít/số nhiều và từ nối."
+          ],
+          deliverable: "1 đề thi thử Writing hoàn chỉnh (Task 1 + Task 2)."
+        }
+      },
+      {
+        day: "Ngày 11",
+        speaking: {
+          focus: "Ôn tập nhẹ & Giữ tâm lý Speaking",
+          tasks: [
+            "Đọc lại cột Note Speaking 10 ngày qua & cụm từ tủ (unwind, go-to, carve out time...).",
+            "Khởi động miệng 15 phút với 5 câu Part 1 dễ để tạo sự tự tin."
+          ]
+        },
+        writing: {
+          focus: "Tổng rà soát & Khắc phục lỗi lặp Writing",
+          tasks: [
+            "Chữa kỹ bài thi thử Ngày 10 và đối chiếu với bài Ngày 1 xem 3 lỗi ưu tiên đã hết chưa.",
+            "Ôn lại toàn bộ ngân hàng cụm từ đã tích lũy và lập checklist 5 phút cuối phòng thi."
+          ],
+          deliverable: "Bản sửa lỗi chi tiết + Checklist 5 phút cuối phòng thi."
+        }
+      }
+    ];
+
+    const chineseLessons = [
+      { num: "Bài 1 (第一課)", zh: "歡迎你來臺灣！", vi: "Chào mừng bạn đến Đài Loan!" },
+      { num: "Bài 2 (第二課)", zh: "我的家人", vi: "Gia đình tôi" },
+      { num: "Bài 3 (第三課)", zh: "週末做什麼？", vi: "Cuối tuần làm gì?" },
+      { num: "Bài 4 (第四課)", zh: "請問一共多少錢？", vi: "Xin hỏi tổng cộng bao nhiêu tiền?" },
+      { num: "Bài 5 (第五課)", zh: "牛肉麵真好吃", vi: "Mì thịt bò thật là ngon" },
+      { num: "Bài 6 (第六課)", zh: "他們學校在山上", vi: "Trường của họ ở trên núi" },
+      { num: "Bài 7 (第七課)", zh: "早上九點去KTV", vi: "9 giờ sáng đi KTV" },
+      { num: "Bài 8 (第八課)", zh: "坐火車去臺南", vi: "Đi tàu hỏa đến Đài Nam" },
+      { num: "Bài 9 (第九課)", zh: "放假去哪裡玩？", vi: "Nghỉ lễ đi đâu chơi?" },
+      { num: "Bài 10 (第十課)", zh: "臺灣的水果很好吃", vi: "Hoa quả ở Đài Loan rất ngon" },
+      { num: "Bài 11 (第十一課)", zh: "我要租房子", vi: "Tôi muốn thuê nhà" },
+      { num: "Bài 12 (第十二課)", zh: "你在臺灣學多久的中文？", vi: "Bạn học tiếng Trung ở Đài Loan bao lâu?" },
+      { num: "Bài 13 (第十三課)", zh: "生日快樂", vi: "Chúc mừng sinh nhật" },
+      { num: "Bài 14 (第十四課)", zh: "天氣這麼冷！", vi: "Thời tiết lạnh thế này!" },
+      { num: "Bài 15 (第十五課)", zh: "我很不舒服", vi: "Tôi thấy trong người không khỏe" }
+    ];
+
+    const chineseSubTasks = [
+      "Học thuộc từ vựng mới (chữ Phồn thể + Pinyin)",
+      "Nghe & đọc trôi chảy bài khóa (Dialogue / Short Text)",
+      "Nắm vững điểm ngữ pháp & đặt câu ví dụ",
+      "Hoàn thành bài tập trong sách bài tập (Workbook)"
+    ];
+
+    const taiwanPriorityList = [
+      "1. Rà soát lại tập file scan pháp lý: Bằng tốt nghiệp, Bảng điểm (đã có tem vàng Sở Ngoại vụ + tem xanh TECO), Hộ chiếu (hạn sau 09/2028) và bằng IELTS 6.5.",
+      "2. Nhắn tin xin phép 2 giảng viên viết Thư giới thiệu (GV hướng dẫn khóa luận & GV chuyên ngành Tâm lý/Giáo dục) để chuẩn bị cho đợt mở cổng tháng 1.",
+      "3. Bắt tay viết bản nháp đầu tiên của Research Proposal (SRL & AI) và Academic CV (tài liệu cần gửi sớm nhất cho văn phòng IGPEHD - NSYSU)."
+    ];
+
+    const taiwanDocGroups = [
+      {
+        title: "Nhóm 1: Giấy tờ Học thuật & Pháp lý",
+        subtitle: "Cần làm xong trước vì tốn thời gian dịch thuật & hợp pháp hóa lãnh sự",
+        tasks: [
+          "Bằng Tốt nghiệp Đại học tiếng Anh đã hợp pháp hóa lãnh sự (tem vàng Sở Ngoại vụ + tem xanh TECO) – Scan màu 2 mặt thành 1 file PDF.",
+          "Bảng điểm Đại học Toàn khóa (Transcript) tiếng Anh thể hiện rõ GPA 3.74/4.0 đã hợp pháp hóa lãnh sự đầy đủ.",
+          "Chứng chỉ Ngoại ngữ: Bản scan màu IELTS 6.5 còn hạn + TOCFL hiện có (hoặc cập nhật Band B1 sau thi tháng 1/2027).",
+          "Hộ chiếu (Passport): Bản scan trang thông tin cá nhân rõ nét, còn hạn ít nhất đến sau tháng 09/2028.",
+          "Chứng minh Tài chính (Financial Statement): Xác nhận số dư tiếng Anh tối thiểu 4.000 – 5.000 USD (~110–130 triệu VNĐ) – làm vào đầu tháng 01/2027 (hạn 3 tháng)."
+        ]
+      },
+      {
+        title: "Nhóm 2: Bộ Tài liệu Nội dung Chuyên môn",
+        subtitle: "Quyết định trực tiếp tỷ lệ đậu Học bổng (dùng chung 1 khung chuẩn)",
+        tasks: [
+          "Study Plan / Research Proposal (2–3 trang tiếng Anh): Đề tài Mối liên hệ giữa Học tập tự điều chỉnh (SRL) và Generative AI + chừa phần cuối tùy chỉnh tên khoa & giáo sư từng trường.",
+          "Autobiography / Bản Tự thuật (1–2 trang tiếng Anh): Hành trình từ Tâm lý học Giáo dục, khóa luận SRL, kinh nghiệm giảng dạy đến động lực học tại Đài Loan.",
+          "Academic CV (1–2 trang tiếng Anh): Nổi bật GPA 3.74 (Top 5%), giải thưởng/học bổng, kỹ năng SPSS/R, giảng dạy & dự án cộng đồng.",
+          "2 Thư Giới thiệu (Letters of Recommendation): Chuẩn bị sẵn bản nháp tiếng Anh gợi ý cho thầy/cô và điền email lên cổng online từng trường."
+        ]
+      },
+      {
+        title: "Nhóm 3: Tài liệu Bổ trợ & Yêu cầu Riêng",
+        subtitle: "Bổ sung theo đặc thù từng chương trình (đặc biệt NSYSU)",
+        tasks: [
+          "Video Clip Giới thiệu Bản thân (2–3 phút tiếng Anh – Bắt buộc cho NSYSU IGPEHD): Upload Google Drive (công khai link) hoặc YouTube Unlisted.",
+          "Minh chứng Năng lực Nghiên cứu & Hoạt động (Supporting Documents): Gộp 1 file PDF gồm tóm tắt khóa luận tiếng Anh, chứng nhận hội thảo/Coursera, hoạt động cộng đồng.",
+          "Form Cam kết / Tuyên bố (Declaration Form): Tải từ hệ thống từng trường khi mở đơn, in ra ký tươi và scan lại."
+        ]
+      }
+    ];
+
+    const taiwanUniversities = [
+      {
+        tier: "1. Ưu tiên số 1 (Target)",
+        tierClass: "tier-1",
+        name: "NSYSU – Đại học Quốc lập Trung Sơn",
+        city: "Cao Hùng (Kaohsiung)",
+        program: "IGPEHD / Institute of Education (100% Tiếng Anh)",
+        details: "Khớp hoàn hảo đề tài SRL & AI, dàn giáo sư mạnh, học bổng miễn 100% học phí + trợ cấp, môi trường biển – núi yên bình. Lưu ý: Cần Video giới thiệu 2–3 phút.",
+        links: [
+          { label: "🔗 Thông tin Học bổng Quốc tế NSYSU", url: "https://oia.nsysu.edu.tw/p/412-1308-20732.php?Lang=en" }
+        ],
+        tasks: [
+          "Kiểm tra hạn nộp đợt Thu 2027 & danh sách giáo sư IGPEHD",
+          "Tùy chỉnh đoạn cuối Study Plan & hoàn thiện đơn online NSYSU"
+        ]
+      },
+      {
+        tier: "2. Tham vọng (Reach)",
+        tierClass: "tier-2",
+        name: "NTHU – Đại học Quốc lập Thanh Hoa",
+        city: "Tân Trúc (Hsinchu)",
+        program: "Inst. of Learning Sciences & Tech (ILST) (Đủ tín chỉ Tiếng Anh)",
+        details: "Top đầu Đài Loan về công nghệ và khoa học học tập; rất mạnh về tương tác người – AI và công nghệ giáo dục.",
+        links: [
+          { label: "🔗 Học bổng NTHU Scholarship (Cổng Apply)", url: "https://apply.nthu.edu.tw/en/article/102-nthu-scholarship" },
+          { label: "🔗 Hướng dẫn Học bổng Quốc tế OGA NTHU", url: "https://oga.site.nthu.edu.tw/p/412-1524-18035.php?Lang=en" }
+        ],
+        tasks: [
+          "Check danh sách môn học tiếng Anh của viện ILST",
+          "Gửi email liên hệ giáo sư & hoàn thiện hồ sơ NTHU"
+        ]
+      },
+      {
+        tier: "3. Ngang tầm (Match)",
+        tierClass: "tier-3",
+        name: "NCKU – Đại học Quốc lập Thành Công",
+        city: "Đài Nam (Tainan)",
+        program: "Institute of Education (Viện Giáo dục – Tiếng Anh EMI)",
+        details: "Top đầu miền Nam Đài Loan, nghiên cứu nổi bật về Online Learning Psychology, AI Literacy, Higher-Order Thinking, Psychometrics. Đài Nam yên bình, ấm áp, học bổng Distinguished cạnh tranh.",
+        links: [
+          { label: "🔗 Học bổng Quốc tế NCKU Distinguished", url: "https://oia.ncku.edu.tw/p/404-1032-229890.php?Lang=en" }
+        ],
+        tasks: [
+          "Gửi email xác nhận trước với giáo sư hướng dẫn mảng Online Learning Psychology để chốt đủ tín chỉ tiếng Anh",
+          "Hoàn thiện hồ sơ nộp cổng NCKU"
+        ]
+      },
+      {
+        tier: "4. Dự phòng (Safety)",
+        tierClass: "tier-4",
+        name: "NDHU – Đại học Quốc lập Đông Hoa",
+        city: "Hoa Liên (Hualien)",
+        program: "Dept. of Education & Human Potentials Dev. (100% Tiếng Anh)",
+        details: "Tỷ lệ cạnh tranh học bổng thấp hơn, môi trường thiên nhiên cực kỳ yên bình, đảm bảo chắc chắn có suất học bổng du học.",
+        links: [
+          { label: "🔗 Học bổng Sinh viên Quốc tế NDHU", url: "https://oia.ndhu.edu.tw/p/406-1027-253303,r6457.php?Lang=en" }
+        ],
+        tasks: [
+          "Kiểm tra yêu cầu đầu vào & lịch mở đơn Fall 2027 của NDHU",
+          "Hoàn thiện hồ sơ dự phòng an toàn"
+        ]
+      },
+      {
+        tier: "Lựa chọn mở rộng A (Top Sư phạm)",
+        tierClass: "tier-ext",
+        name: "NTNU – Đại học Sư phạm Quốc lập Đài Loan",
+        city: "Đài Bắc (Taipei)",
+        program: "Graduate Program of IHRD / Learning Sciences (100% Tiếng Anh)",
+        details: "Uy tín số 1 Đài Loan về Sư phạm – Giáo dục; hợp hướng mở rộng SRL & AI sang đào tạo nguồn nhân lực, E-Learning/E-HR. Chi phí Đài Bắc cao hơn.",
+        links: [
+          { label: "🔗 Cổng Học bổng Quốc tế NTNU", url: "https://bds.oia.ntnu.edu.tw/bds/en/web/scholarship" },
+          { label: "🔗 Cổng Tuyển sinh Chương trình IHRD", url: "https://www.ihrd.ntnu.edu.tw/index.php/en/admissions/" }
+        ],
+        tasks: [
+          "Xem xét mở rộng đề tài SRL & AI theo hướng E-Learning / HRD nếu nộp NTNU"
+        ]
+      },
+      {
+        tier: "Lựa chọn mở rộng B (Chi phí tối ưu)",
+        tierClass: "tier-ext",
+        name: "CCU – Đại học Quốc lập Trung Chính",
+        city: "Gia Nghĩa (Chiayi)",
+        program: "ELMD / Graduate Institute of Education (100% Tiếng Anh)",
+        details: "Không yêu cầu tiếng Trung, khuôn viên rộng đẹp gần núi A Lý Sơn, chi phí sinh hoạt rất rẻ và cạnh tranh học bổng dễ thở.",
+        links: [
+          { label: "🔗 Thông tin Học bổng Quốc tế CCU", url: "https://oia.ccu.edu.tw/p/406-1008-85225,r1721.php?Lang=en" }
+        ],
+        tasks: [
+          "Kiểm tra chương trình ELMD & mốc thời gian nhận hồ sơ CCU"
+        ]
+      },
+      {
+        tier: "Lựa chọn mở rộng C (Giảng dạy & Thiết kế bài học)",
+        tierClass: "tier-ext",
+        name: "NTUE – ĐH Sư phạm Quốc lập Đài Bắc",
+        city: "Đài Bắc (Taipei)",
+        program: "International Master's Program of Learning and Instruction (IMPLAI)",
+        details: "100% tiếng Anh, sát mảng thiết kế bài giảng (Instructional Design) và tâm lý học tập lớp học, quy mô lớp gọn. Lưu ý: Một số đợt đóng đơn sớm.",
+        links: [
+          { label: "🔗 Thông tin Học bổng Quốc tế NTUE", url: "https://oia.ntue.edu.tw/p/412-1066-5100.php?Lang=en" }
+        ],
+        tasks: [
+          "Kiểm tra kỹ lịch đóng đơn sớm đợt Thu của NTUE IMPLAI"
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "all_in_one_study_tracker_v2";
+    let savedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      checks: {},
+      ieltsNotes: {},
+      chineseNotes: {},
+      taiwanDocNotes: {},
+      taiwanUniNotes: {},
+      activeTab: "ielts"
+    };
+
+    function switchTab(tabName) {
+      savedData.activeTab = tabName;
+      saveData();
+
+      document.getElementById("tab-ielts").classList.toggle("active", tabName === "ielts");
+      document.getElementById("tab-chinese").classList.toggle("active", tabName === "chinese");
+      document.getElementById("tab-taiwan").classList.toggle("active", tabName === "taiwan");
+
+      const btnIelts = document.getElementById("btnTabIelts");
+      const btnChinese = document.getElementById("btnTabChinese");
+      const btnTaiwan = document.getElementById("btnTabTaiwan");
+
+      btnIelts.className = "tab-btn" + (tabName === "ielts" ? " active-ielts" : "");
+      btnChinese.className = "tab-btn" + (tabName === "chinese" ? " active-chinese" : "");
+      btnTaiwan.className = "tab-btn" + (tabName === "taiwan" ? " active-taiwan" : "");
+    }
+
+    function renderIeltsTable() {
+      const tbody = document.getElementById("ieltsBody");
+      tbody.innerHTML = "";
+
+      ieltsPlan.forEach((item, dayIdx) => {
+        const tr = document.createElement("tr");
+        tr.id = `ielts-row-${dayIdx}`;
+
+        // Cột Ngày
+        const tdDay = document.createElement("td");
+        tdDay.className = "day-col";
+        tdDay.textContent = item.day;
+
+        // Cột Speaking
+        const tdSpk = document.createElement("td");
+        tdSpk.className = "skill-col";
+        tdSpk.innerHTML = `
+          <span class="skill-header tag-speaking">Speaking</span>
+          <div class="focus-title">${item.speaking.focus}</div>
+        `;
+        item.speaking.tasks.forEach((taskText, tIdx) => {
+          tdSpk.appendChild(createTaskElement(`d${dayIdx}_s${tIdx}`, taskText, () => updateIeltsRow(dayIdx)));
+        });
+
+        // Cột Writing
+        const tdWrt = document.createElement("td");
+        tdWrt.className = "skill-col";
+        tdWrt.innerHTML = `
+          <span class="skill-header tag-writing">Writing</span>
+          <div class="focus-title">${item.writing.focus}</div>
+        `;
+        item.writing.tasks.forEach((taskText, tIdx) => {
+          tdWrt.appendChild(createTaskElement(`d${dayIdx}_w${tIdx}`, taskText, () => updateIeltsRow(dayIdx)));
+        });
+        const deliv = document.createElement("div");
+        deliv.className = "deliverable-box";
+        deliv.innerHTML = `<strong>Sản phẩm:</strong> ${item.writing.deliverable}`;
+        tdWrt.appendChild(deliv);
+
+        // Cột Note
+        const tdNote = document.createElement("td");
+        tdNote.className = "note-col";
+        const textarea = document.createElement("textarea");
+        textarea.placeholder = "• Speaking (lỗi Re-take, từ đệm): ...\n• Writing (3 lỗi cần sửa, cụm từ hay): ...";
+        textarea.value = savedData.ieltsNotes[dayIdx] || "";
+        textarea.addEventListener("input", () => {
+          savedData.ieltsNotes[dayIdx] = textarea.value;
+          saveData();
+        });
+        tdNote.appendChild(textarea);
+
+        tr.appendChild(tdDay);
+        tr.appendChild(tdSpk);
+        tr.appendChild(tdWrt);
+        tr.appendChild(tdNote);
+        tbody.appendChild(tr);
+
+        updateIeltsRow(dayIdx);
+      });
+    }
+
+    function renderChineseTable() {
+      const tbody = document.getElementById("chineseBody");
+      tbody.innerHTML = "";
+
+      chineseLessons.forEach((lesson, lessonIdx) => {
+        const tr = document.createElement("tr");
+        tr.id = `chn-row-${lessonIdx}`;
+
+        // Cột Bài học
+        const tdLesson = document.createElement("td");
+        tdLesson.className = "lesson-col";
+        tdLesson.innerHTML = `
+          <div class="lesson-num">${lesson.num}</div>
+          <div class="lesson-zh">${lesson.zh}</div>
+          <div class="lesson-vi">${lesson.vi}</div>
+        `;
+
+        // Cột Checklist
+        const tdTasks = document.createElement("td");
+        tdTasks.className = "skill-col";
+        chineseSubTasks.forEach((taskText, tIdx) => {
+          tdTasks.appendChild(createTaskElement(`c${lessonIdx}_t${tIdx}`, taskText, () => updateChineseRow(lessonIdx)));
+        });
+
+        // Cột Note
+        const tdNote = document.createElement("td");
+        tdNote.className = "note-col";
+        const textarea = document.createElement("textarea");
+        textarea.className = "chinese-note";
+        textarea.placeholder = "Ghi chú từ vựng mới, cấu trúc ngữ pháp, câu ví dụ của bài này...";
+        textarea.value = savedData.chineseNotes[lessonIdx] || "";
+        textarea.addEventListener("input", () => {
+          savedData.chineseNotes[lessonIdx] = textarea.value;
+          saveData();
+        });
+        tdNote.appendChild(textarea);
+
+        tr.appendChild(tdLesson);
+        tr.appendChild(tdTasks);
+        tr.appendChild(tdNote);
+        tbody.appendChild(tr);
+
+        updateChineseRow(lessonIdx);
+      });
+    }
+
+    function renderTaiwanSection() {
+      // 1. Render Priority Tasks
+      const prioContainer = document.getElementById("taiwanPriorityTasks");
+      prioContainer.innerHTML = "";
+      taiwanPriorityList.forEach((taskText, pIdx) => {
+        prioContainer.appendChild(
+          createTaskElement(`tw_prio_${pIdx}`, taskText, () => updateProgress())
+        );
+      });
+
+      // 2. Render 3 Document Groups
+      const docsBody = document.getElementById("taiwanDocsBody");
+      docsBody.innerHTML = "";
+      taiwanDocGroups.forEach((group, gIdx) => {
+        const tr = document.createElement("tr");
+        tr.id = `tw-doc-row-${gIdx}`;
+
+        const tdTitle = document.createElement("td");
+        tdTitle.innerHTML = `
+          <div class="uni-name">${group.title}</div>
+          <div class="uni-meta">${group.subtitle}</div>
+        `;
+
+        const tdTasks = document.createElement("td");
+        group.tasks.forEach((taskText, tIdx) => {
+          tdTasks.appendChild(
+            createTaskElement(`tw_doc_${gIdx}_${tIdx}`, taskText, () => updateTaiwanDocRow(gIdx))
+          );
+        });
+
+        const tdNote = document.createElement("td");
+        const textarea = document.createElement("textarea");
+        textarea.placeholder = "Ghi chú tình trạng dịch thuật/TECO, link Google Drive, tên giảng viên LOR...";
+        textarea.value = (savedData.taiwanDocNotes && savedData.taiwanDocNotes[gIdx]) || "";
+        textarea.addEventListener("input", () => {
+          if (!savedData.taiwanDocNotes) savedData.taiwanDocNotes = {};
+          savedData.taiwanDocNotes[gIdx] = textarea.value;
+          saveData();
+        });
+        tdNote.appendChild(textarea);
+
+        tr.appendChild(tdTitle);
+        tr.appendChild(tdTasks);
+        tr.appendChild(tdNote);
+        docsBody.appendChild(tr);
+
+        updateTaiwanDocRow(gIdx);
+      });
+
+      // 3. Render 7 Universities
+      const unisBody = document.getElementById("taiwanUnisBody");
+      unisBody.innerHTML = "";
+      taiwanUniversities.forEach((uni, uIdx) => {
+        const tr = document.createElement("tr");
+        tr.id = `tw-uni-row-${uIdx}`;
+
+        const tdInfo = document.createElement("td");
+        tdInfo.innerHTML = `
+          <span class="tier-badge ${uni.tierClass}">${uni.tier}</span>
+          <div class="uni-name">${uni.name}</div>
+          <div class="uni-program">${uni.program}</div>
+          <div class="uni-meta">📍 Khu vực: ${uni.city}</div>
+        `;
+
+        const tdAction = document.createElement("td");
+        const descDiv = document.createElement("div");
+        descDiv.style.fontSize = "0.88rem";
+        descDiv.style.marginBottom = "10px";
+        descDiv.textContent = uni.details;
+        tdAction.appendChild(descDiv);
+
+        uni.tasks.forEach((taskText, tIdx) => {
+          tdAction.appendChild(
+            createTaskElement(`tw_uni_${uIdx}_${tIdx}`, taskText, () => updateTaiwanUniRow(uIdx))
+          );
+        });
+
+        const linkGroup = document.createElement("div");
+        linkGroup.className = "link-group";
+        uni.links.forEach(lnk => {
+          const a = document.createElement("a");
+          a.href = lnk.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "ext-link";
+          a.textContent = lnk.label;
+          linkGroup.appendChild(a);
+        });
+        tdAction.appendChild(linkGroup);
+
+        const tdNote = document.createElement("td");
+        const textarea = document.createElement("textarea");
+        textarea.placeholder = "Ghi chú tên Giáo sư hướng dẫn, email đã gửi, deadline nộp đơn, điều kiện học bổng...";
+        textarea.value = (savedData.taiwanUniNotes && savedData.taiwanUniNotes[uIdx]) || "";
+        textarea.addEventListener("input", () => {
+          if (!savedData.taiwanUniNotes) savedData.taiwanUniNotes = {};
+          savedData.taiwanUniNotes[uIdx] = textarea.value;
+          saveData();
+        });
+        tdNote.appendChild(textarea);
+
+        tr.appendChild(tdInfo);
+        tr.appendChild(tdAction);
+        tr.appendChild(tdNote);
+        unisBody.appendChild(tr);
+
+        updateTaiwanUniRow(uIdx);
+      });
+    }
+
+    function createTaskElement(taskId, taskText, onToggleCallback) {
+      const label = document.createElement("label");
+      label.className = "task-item";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = !!savedData.checks[taskId];
+      checkbox.addEventListener("change", () => {
+        savedData.checks[taskId] = checkbox.checked;
+        saveData();
+        onToggleCallback();
+        updateProgress();
+      });
+
+      const span = document.createElement("span");
+      span.textContent = taskText;
+
+      label.appendChild(checkbox);
+      label.appendChild(span);
+      return label;
+    }
+
+    function updateIeltsRow(dayIdx) {
+      const spkCount = ieltsPlan[dayIdx].speaking.tasks.length;
+      const wrtCount = ieltsPlan[dayIdx].writing.tasks.length;
+      const totalDayTasks = spkCount + wrtCount;
+      let checkedCount = 0;
+
+      for (let i = 0; i < spkCount; i++) {
+        if (savedData.checks[`d${dayIdx}_s${i}`]) checkedCount++;
+      }
+      for (let i = 0; i < wrtCount; i++) {
+        if (savedData.checks[`d${dayIdx}_w${i}`]) checkedCount++;
+      }
+
+      const row = document.getElementById(`ielts-row-${dayIdx}`);
+      if (row) {
+        row.classList.toggle("completed-row", checkedCount === totalDayTasks);
+      }
+    }
+
+    function updateChineseRow(lessonIdx) {
+      const totalLessonTasks = chineseSubTasks.length;
+      let checkedCount = 0;
+
+      for (let i = 0; i < totalLessonTasks; i++) {
+        if (savedData.checks[`c${lessonIdx}_t${i}`]) checkedCount++;
+      }
+
+      const row = document.getElementById(`chn-row-${lessonIdx}`);
+      if (row) {
+        row.classList.toggle("completed-row", checkedCount === totalLessonTasks);
+      }
+    }
+
+    function updateTaiwanDocRow(gIdx) {
+      const total = taiwanDocGroups[gIdx].tasks.length;
+      let checkedCount = 0;
+      for (let i = 0; i < total; i++) {
+        if (savedData.checks[`tw_doc_${gIdx}_${i}`]) checkedCount++;
+      }
+      const row = document.getElementById(`tw-doc-row-${gIdx}`);
+      if (row) {
+        row.classList.toggle("completed-row", checkedCount === total);
+      }
+    }
+
+    function updateTaiwanUniRow(uIdx) {
+      const total = taiwanUniversities[uIdx].tasks.length;
+      let checkedCount = 0;
+      for (let i = 0; i < total; i++) {
+        if (savedData.checks[`tw_uni_${uIdx}_${i}`]) checkedCount++;
+      }
+      const row = document.getElementById(`tw-uni-row-${uIdx}`);
+      if (row) {
+        row.classList.toggle("completed-row", checkedCount === total);
+      }
+    }
+
+    function updateProgress() {
+      let spkTotal = 0, spkDone = 0;
+      let wrtTotal = 0, wrtDone = 0;
+      let chnTotal = 0, chnDone = 0;
+      let twnTotal = 0, twnDone = 0;
+
+      ieltsPlan.forEach((item, dayIdx) => {
+        item.speaking.tasks.forEach((_, tIdx) => {
+          spkTotal++;
+          if (savedData.checks[`d${dayIdx}_s${tIdx}`]) spkDone++;
+        });
+        item.writing.tasks.forEach((_, tIdx) => {
+          wrtTotal++;
+          if (savedData.checks[`d${dayIdx}_w${tIdx}`]) wrtDone++;
+        });
+      });
+
+      chineseLessons.forEach((_, lessonIdx) => {
+        chineseSubTasks.forEach((_, tIdx) => {
+          chnTotal++;
+          if (savedData.checks[`c${lessonIdx}_t${tIdx}`]) chnDone++;
+        });
+      });
+
+      taiwanPriorityList.forEach((_, pIdx) => {
+        twnTotal++;
+        if (savedData.checks[`tw_prio_${pIdx}`]) twnDone++;
+      });
+
+      taiwanDocGroups.forEach((group, gIdx) => {
+        group.tasks.forEach((_, tIdx) => {
+          twnTotal++;
+          if (savedData.checks[`tw_doc_${gIdx}_${tIdx}`]) twnDone++;
+        });
+      });
+
+      taiwanUniversities.forEach((uni, uIdx) => {
+        uni.tasks.forEach((_, tIdx) => {
+          twnTotal++;
+          if (savedData.checks[`tw_uni_${uIdx}_${tIdx}`]) twnDone++;
+        });
+      });
+
+      const allTotal = spkTotal + wrtTotal + chnTotal + twnTotal;
+      const allDone = spkDone + wrtDone + chnDone + twnDone;
+
+      const allPct = allTotal ? Math.round((allDone / allTotal) * 100) : 0;
+      const spkPct = spkTotal ? Math.round((spkDone / spkTotal) * 100) : 0;
+      const wrtPct = wrtTotal ? Math.round((wrtDone / wrtTotal) * 100) : 0;
+      const chnPct = chnTotal ? Math.round((chnDone / chnTotal) * 100) : 0;
+      const twnPct = twnTotal ? Math.round((twnDone / twnTotal) * 100) : 0;
+
+      document.getElementById("progAllText").textContent = `${allDone} / ${allTotal} (${allPct}%)`;
+      document.getElementById("progAllFill").style.width = `${allPct}%`;
+
+      document.getElementById("progSpkText").textContent = `${spkDone} / ${spkTotal} (${spkPct}%)`;
+      document.getElementById("progSpkFill").style.width = `${spkPct}%`;
+
+      document.getElementById("progWrtText").textContent = `${wrtDone} / ${wrtTotal} (${wrtPct}%)`;
+      document.getElementById("progWrtFill").style.width = `${wrtPct}%`;
+
+      document.getElementById("progChnText").textContent = `${chnDone} / ${chnTotal} (${chnPct}%)`;
+      document.getElementById("progChnFill").style.width = `${chnPct}%`;
+
+      document.getElementById("progTwnText").textContent = `${twnDone} / ${twnTotal} (${twnPct}%)`;
+      document.getElementById("progTwnFill").style.width = `${twnPct}%`;
+    }
+
+    function saveData(isManual = false) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedData));
+      const statusBottom = document.getElementById("saveStatus");
+      const statusTop = document.getElementById("topSaveStatus");
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+      if (isManual) {
+        const msg = `✅ Đã lưu thành công lúc ${timeStr}!`;
+        if (statusBottom) statusBottom.textContent = msg;
+        if (statusTop) statusTop.textContent = msg;
+      } else {
+        if (statusBottom) statusBottom.textContent = "⏳ Đang lưu...";
+        if (statusTop) statusTop.textContent = "⏳ Đang lưu...";
+        setTimeout(() => {
+          const autoMsg = `✓ Đã lưu tự động (${timeStr})`;
+          if (statusBottom) statusBottom.textContent = autoMsg;
+          if (statusTop) statusTop.textContent = autoMsg;
+        }, 350);
+      }
+    }
+
+    function manualSave() {
+      saveData(true);
+    }
+
+    function exportNotes() {
+      let content = "NHẬT KÝ HỌC TẬP & HỒ SƠ THẠC SĨ ĐÀI LOAN (ALL-IN-ONE)\n";
+      content += "====================================================================\n\n";
+
+      content += "PHẦN 1: LỘ TRÌNH IELTS SPEAKING & WRITING (11 NGÀY)\n";
+      content += "--------------------------------------------------------------------\n";
+      ieltsPlan.forEach((item, dayIdx) => {
+        content += `${item.day.toUpperCase()}\n`;
+        content += `[SPEAKING - ${item.speaking.focus}]\n`;
+        item.speaking.tasks.forEach((t, tIdx) => {
+          const mark = savedData.checks[`d${dayIdx}_s${tIdx}`] ? "[x]" : "[ ]";
+          content += `  ${mark} ${t}\n`;
+        });
+        content += `[WRITING - ${item.writing.focus}]\n`;
+        item.writing.tasks.forEach((t, tIdx) => {
+          const mark = savedData.checks[`d${dayIdx}_w${tIdx}`] ? "[x]" : "[ ]";
+          content += `  ${mark} ${t}\n`;
+        });
+        content += `  * Sản phẩm: ${item.writing.deliverable}\n`;
+        const note = savedData.ieltsNotes[dayIdx] ? savedData.ieltsNotes[dayIdx].trim() : "(Chưa có ghi chú)";
+        content += `  -> GHI CHÚ IELTS:\n${note}\n\n`;
+      });
+
+      content += "====================================================================\n\n";
+      content += "PHẦN 2: TIẾN ĐỘ ĐƯƠNG ĐẠI TRUNG VĂN 1 (15 BÀI)\n";
+      content += "--------------------------------------------------------------------\n";
+      chineseLessons.forEach((lesson, lessonIdx) => {
+        content += `${lesson.num}: ${lesson.zh} (${lesson.vi})\n`;
+        chineseSubTasks.forEach((t, tIdx) => {
+          const mark = savedData.checks[`c${lessonIdx}_t${tIdx}`] ? "[x]" : "[ ]";
+          content += `  ${mark} ${t}\n`;
+        });
+        const note = savedData.chineseNotes[lessonIdx] ? savedData.chineseNotes[lessonIdx].trim() : "(Chưa có ghi chú)";
+        content += `  -> GHI CHÚ TIẾNG TRUNG:\n${note}\n\n`;
+      });
+
+      content += "====================================================================\n\n";
+      content += "PHẦN 3: HỒ SƠ THẠC SĨ & HỌC BỔNG ĐÀI LOAN (KỲ THU 2027 - SRL & AI)\n";
+      content += "--------------------------------------------------------------------\n";
+      content += "[THỨ TỰ ƯU TIÊN TUẦN NÀY]\n";
+      taiwanPriorityList.forEach((t, pIdx) => {
+        const mark = savedData.checks[`tw_prio_${pIdx}`] ? "[x]" : "[ ]";
+        content += `  ${mark} ${t}\n`;
+      });
+      content += "\n[CHECKLIST 3 NHÓM HỒ SƠ]\n";
+      taiwanDocGroups.forEach((group, gIdx) => {
+        content += `* ${group.title}\n`;
+        group.tasks.forEach((t, tIdx) => {
+          const mark = savedData.checks[`tw_doc_${gIdx}_${tIdx}`] ? "[x]" : "[ ]";
+          content += `  ${mark} ${t}\n`;
+        });
+        const note = (savedData.taiwanDocNotes && savedData.taiwanDocNotes[gIdx]) ? savedData.taiwanDocNotes[gIdx].trim() : "(Chưa có ghi chú)";
+        content += `  -> GHI CHÚ NHÓM HỒ SƠ:\n${note}\n\n`;
+      });
+
+      content += "[DANH SÁCH 7 TRƯỜNG & LINK HỌC BỔNG]\n";
+      taiwanUniversities.forEach((uni, uIdx) => {
+        content += `* ${uni.tier} | ${uni.name} (${uni.city}) - ${uni.program}\n`;
+        uni.links.forEach(l => {
+          content += `  Link: ${l.url}\n`;
+        });
+        uni.tasks.forEach((t, tIdx) => {
+          const mark = savedData.checks[`tw_uni_${uIdx}_${tIdx}`] ? "[x]" : "[ ]";
+          content += `  ${mark} ${t}\n`;
+        });
+        const note = (savedData.taiwanUniNotes && savedData.taiwanUniNotes[uIdx]) ? savedData.taiwanUniNotes[uIdx].trim() : "(Chưa có ghi chú)";
+        content += `  -> GHI CHÚ TRƯỜNG:\n${note}\n\n`;
+      });
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Study_and_Taiwan_Masters_Tracker.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openResetModal() {
+      document.getElementById("resetModal").classList.add("open");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.remove("open");
+    }
+
+    function confirmResetTracker() {
+      savedData = {
+        checks: {},
+        ieltsNotes: {},
+        chineseNotes: {},
+        taiwanDocNotes: {},
+        taiwanUniNotes: {},
+        activeTab: savedData.activeTab
+      };
+      localStorage.removeItem(STORAGE_KEY);
+      renderIeltsTable();
+      renderChineseTable();
+      renderTaiwanSection();
+      updateProgress();
+      closeResetModal();
+    }
+
+    renderIeltsTable();
+    renderChineseTable();
+    renderTaiwanSection();
+    updateProgress();
+    switchTab(savedData.activeTab || "ielts");
+  </script>
+</body>
+</html>
